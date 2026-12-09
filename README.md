@@ -6,8 +6,10 @@ Révise en détente les cours que tu n'as pas suivi à l'EM Lyon.
 
 ## Ce que tu obtiens
 
-- Des leçons détaillées : notions en **gras**, exemples en *italique*, tableaux, schémas et encadrés (« À retenir », « Exemple », « Attention »).
-- Des exemples tirés de vrais cas (ceux de ton cours ou des cas vérifiés avec leur source), sinon des situations réalistes annoncées comme telles, présentés en trois temps : situation, étapes, lien avec la notion.
+- Un **plan méthodique** construit d'abord (notions classées par prérequis, un objectif par leçon, affiché en tête de page), puis des leçons qui le suivent, expliquées comme si tu découvrais le sujet : notions en **gras**, exemples en *italique*, tableaux, schémas, icônes et encadrés (« À retenir », « Cas fictif », « Attention »).
+- Pour les notions complexes, une petite **flèche « Pour aller plus loin »** sous la notion : des compléments, pas forcément issus du cours, signalés « Hors cours » avec leur source.
+- Des exemples **immersifs sur des cas fictifs** (un personnage, un lieu, un enjeu), présentés en trois temps : la scène, ce qui se passe, le lien avec la notion.
+- Des questions de quiz et d'examen du **même type que les exemples mais avec des données nouvelles**, pour qu'on ne puisse pas répondre en recopiant.
 - Un quiz après chaque leçon : 2 bonnes réponses par notion, rappels des notions ratées, mini-cas d'application.
 - Une barre de progression sur le côté droit et de petites animations (désactivées si tu réduis les animations sur ton appareil).
 - Un examen blanc au format de ton vrai examen, avec chrono, corrigé et auto-notation.
@@ -37,14 +39,14 @@ Dans une conversation avec Claude, joins tes supports de cours et écris par exe
 
 > Utilise le skill revisionEMLYON pour préparer mon examen à partir de ce cours.
 
-Claude lit tout le cours et construit le parcours. Un premier sous-agent écrit et contrôle les exemples (vrais cas, cohérence avec le cours, clarté pour un novice). Un second relit l'ensemble (fidélité, couverture, utilité, pédagogie). Puis Claude te livre la page.
+Claude lit tout le cours, l'organise en un plan, puis écrit le parcours en le suivant. Un premier sous-agent écrit et contrôle les exemples (cas fictifs immersifs, cohérence avec le cours, clarté pour un novice, données nouvelles dans les questions). Un second relit l'ensemble (fidélité, couverture, utilité, pédagogie). Puis Claude te livre la page.
 
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
 | `SKILL.md` | Les instructions du skill (c'est lui que Claude lit) |
-| `assets/page.html` | Le moteur de la page : interface, quiz, examen, thème, animations |
+| `assets/page.html` | Le moteur de la page : interface, quiz, examen, thème, icônes, flèches dépliables, animations |
 | `scripts/build.py` | Assemble `course.js` et le moteur en un seul `index.html` |
 | `scripts/test_course.py` | Joue tout le parcours dans un navigateur pour vérifier qu'il fonctionne |
 | `exemple/course.js` | Petit cours d'exemple (inventé) pour essayer |
