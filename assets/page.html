@@ -54,11 +54,29 @@ section p,section li{line-height:1.65}section p{margin:.8em 0}
 .side .fill{position:absolute;inset:0;background:var(--acc);border-radius:8px;transform-origin:50% 0;transform:scaleY(0)}
 .side .sl{white-space:nowrap;font-size:12px;font-weight:700;color:var(--mute);text-align:center;line-height:1.1}
 @media (max-width:900px){.side{right:6px;width:30px}.side .pct{font-size:11px;padding:0 4px}.side .track{width:6px}.side .sl{font-size:10px}main{padding-right:34px}}
+/* Icônes, compléments dépliables, figures */
+.ico{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.callout .lbl .ico{width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.25em}
+h3 .ico{margin-right:.35em;vertical-align:-.18em}
+.recap .ico,td .ico{vertical-align:-.2em}
+details.plus{margin:10px 0 20px;border-top:1px dashed var(--line)}
+details.plus>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 2px;color:var(--mute);font-size:15px;font-weight:600;user-select:none}
+details.plus>summary::-webkit-details-marker{display:none}
+details.plus>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .25s ease;margin:0 5px 4px 3px;flex:none}
+details.plus[open]>summary::before{transform:rotate(-135deg);margin-top:6px;margin-bottom:0}
+details.plus>summary:hover{color:var(--acc)}
+details.plus>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+details.plus>.more{background:var(--neutralbg);border-radius:8px;padding:6px 16px;margin:2px 0 6px;font-size:16px}
+.tag-hc{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--neutral);border:1px solid var(--line);border-radius:10px;padding:0 7px;line-height:18px}
+figure.fig{margin:18px 0;text-align:center}
+figure.fig img,figure.fig svg{max-width:100%;height:auto;border-radius:8px}
+figure.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v14H6a1 1 0 0 0-1 1V4z"/><path d="M5 20a1 1 0 0 0 1 1h13"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M6 21V12M12 21V5M18 21v-6M3 21h18"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7M12 6.5v1.3M12 16.2v1.3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c3 0 5 1.6 5 4.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></symbol></defs></svg>
 <nav class="bar" aria-label="Progression"><div id="nav"></div></nav>
 <main id="main"></main>
 <aside class="side" id="side" aria-label="Progression de la leçon"><div class="pct" id="pct">0 %</div><div class="track" id="track" role="progressbar" aria-label="Progression de la leçon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="sl" id="sidelbl">Intro</div></aside>
@@ -320,6 +338,10 @@ if (fx && "IntersectionObserver" in window) {
   }), {threshold: .05});
   document.querySelectorAll("main section").forEach(sec => io.observe(sec));
 }
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (fx && d.matches && d.matches("details.plus") && d.open) G.from(d.querySelector(".more"), {opacity: 0, y: -8, duration: .3, ease: "power2.out", clearProps: "opacity,transform"});
+}, true);
 ready = true;
 </script>
 </body>
