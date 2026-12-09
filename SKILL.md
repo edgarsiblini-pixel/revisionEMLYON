@@ -67,6 +67,24 @@ window.COURSE = {
 };
 ```
 
+### Style d'écriture : comme un professeur qui explique à voix haute
+Le cours se lit comme un professeur qui parle à un élève, pas comme des notes de synthèse. Cette règle vaut pour les leçons, les exemples, les `why` des quiz, les corrigés et les blocs « Pour aller plus loin ».
+
+- **Des vraies phrases.** Chaque idée tient dans une phrase complète, avec un sujet et un verbe, de 15 à 20 mots. Jamais de fragment sans verbe (« Budget : plan chiffré, prévu, sur une période »). On écrit plutôt : « Un budget est un plan chiffré. Il porte sur ce qu'on prévoit, pour une période précise. »
+- **Point-virgule : jamais** dans le texte courant. On coupe en deux phrases.
+- **Virgules : peu.** Une par phrase en moyenne, deux au maximum. Quand la phrase s'allonge ou accumule des incises, on la découpe au lieu d'empiler des virgules.
+- **Deux-points : rares.** Pas dans le corps d'une phrase, pas pour introduire une définition. Ils restent possibles pour annoncer une formule ou une liste d'étapes, une fois par notion au plus. Les libellés d'encadré (« La scène. », « Ce qui se passe. ») s'écrivent avec un point.
+- **Des paragraphes aérés.** Un paragraphe = une idée = deux ou trois phrases. On change de paragraphe (un `<p>` de plus) dès que l'idée change. Une ligne vide visuelle sépare toujours l'explication, la définition et l'exemple.
+- **Un fil qui se suit.** Relier les phrases avec des mots simples : « Imagine d'abord… », « Concrètement… », « Autrement dit… », « Du coup… », « Ça veut dire que… ». Chaque nouvelle idée s'appuie sur la précédente.
+- **Un ton humain.** S'adresser au lecteur en le tutoyant (« tu »), avec un ton chaleureux et simple. Poser parfois la question que se pose l'élève (« Pourquoi faire un budget ? ») puis y répondre. Pas de style télégraphique, pas de jargon non expliqué, pas de formule creuse.
+- **Listes et tableaux avec mesure.** Une liste sert à de vraies étapes ou à des éléments à énumérer, et **chaque élément est une phrase complète**. Un tableau sert à comparer ou à résumer, jamais à remplacer l'explication.
+
+Avant et après, pour la notion d'écart :
+- À éviter : « Écart : différence réel − prévu ; positif si dépense supérieure ; négatif sinon. »
+- À écrire : « Une fois le mois terminé, tu compares ton budget à la réalité. La différence s'appelle l'écart. Pour la calculer, tu retranches ce que tu avais prévu à ce que tu as réellement dépensé. »
+
+Relecture obligatoire de chaque leçon : chercher les `;`, les phrases à plus de deux virgules, les `:` au milieu d'une phrase, les fragments sans verbe et les paragraphes de plus de trois phrases, puis les corriger.
+
 ### Leçons : expliquer comme à quelqu'un qui découvre le cours
 Le champ `html` de chaque leçon est le cœur du parcours. Il doit permettre de comprendre sans aucune autre source. Le lecteur ne connaît rien du sujet.
 
@@ -85,7 +103,7 @@ Pour chaque notion, dans cet ordre :
 Mise en forme obligatoire (HTML). Le moteur fournit déjà les styles : utiliser ces classes, sans couleur en dur.
 - Notions importantes, définitions et mots-clés en **gras** (`<strong>`).
 - Les exemples en *italique* (`<em>`), dans un encadré « Exemple » structuré (voir « Exemples »).
-- Sous-titres `<h3>` par notion (rouge emlyon automatique), paragraphes de 3 lignes maximum, listes et tableaux plutôt que blocs de texte. Les tableaux ont un en-tête rouge foncé et des lignes alternées automatiques.
+- Sous-titres `<h3>` par notion (rouge emlyon automatique), paragraphes courts (2 à 3 phrases), tableaux pour comparer, listes pour de vraies étapes. Le texte suit la section « Style d'écriture ». Les tableaux ont un en-tête rouge foncé et des lignes alternées automatiques.
 - Encadrés, avec un libellé court et son icône en tête :
   - `<div class="callout"><span class="lbl"><svg class="ico"><use href="#i-idea"/></svg>À retenir</span><p>…</p></div>`
   - `<div class="callout attention"><span class="lbl"><svg class="ico"><use href="#i-alert"/></svg>Attention</span><p>…</p></div>`
@@ -141,7 +159,7 @@ Un bon exemple fait comprendre la notion à quelqu'un qui la découvre, et lui d
 ```
 
 **Formulation :**
-- Phrases de 20 mots au plus, une idée par phrase, sujet puis verbe, voix active.
+- Phrases de 20 mots au plus, une idée par phrase, sujet puis verbe, voix active. Mêmes règles de ponctuation que dans « Style d'écriture » : ni point-virgule, peu de virgules, deux-points rares.
 - Un nom précis (« Inès », « la boulangerie Moreau ») plutôt que « une entreprise » ou « un client ».
 - Unités toujours écrites (€, %, jours), collées au nombre par une espace insécable (caractère U+00A0, pas `&nbsp;` : les quiz affichent le texte brut). Pas de sigle sans développement, pas de jargon non défini.
 - Cinq étapes au plus, aucun paragraphe de plus de 3 lignes.
@@ -155,7 +173,7 @@ Un bon exemple fait comprendre la notion à quelqu'un qui la découvre, et lui d
 ### Quiz et examen
 - Chaque notion de l'inventaire figure dans une leçon ET dans au moins un quiz.
 - Au moins 3 questions par notion, dont au moins un mini-cas (`type: "cas"`) où il faut appliquer la notion à une situation.
-- `why` explique la raison en une ou deux phrases ; répéter la bonne réponse n'apprend rien.
+- `why` explique la raison en une ou deux vraies phrases, dans le style d'un professeur (voir « Style d'écriture »). Répéter la bonne réponse n'apprend rien.
 - Mauvaises réponses plausibles (confusions fréquentes), de longueur proche de la bonne, pour qu'on ne devine pas à la forme.
 - Toute question s'appuie sur ce qui est enseigné dans le texte principal de la leçon, jamais sur un bloc « Pour aller plus loin ». Elle ne doit pas pour autant reprendre ses exemples : voir « Questions d'application ».
 - Rien de superflu : chaque phrase d'une leçon et chaque question sert une notion de l'inventaire. Supprimer le reste.
@@ -166,12 +184,12 @@ Avant la relecture générale, lancer un sous-agent « exemples » (outil Agent)
 1. **Cas fictif immersif** : un personnage, un lieu, un enjeu ; annoncé « Cas fictif ». Un cas réel seulement s'il vient du cours.
 2. **Coïncidence** : chaque étape renvoie à un élément précis de la définition ; aucun terme non enseigné avant ; tous les calculs refaits et justes.
 3. **Clarté pour un novice** : relire la notion et son exemple comme quelqu'un qui découvre le sujet. Lister chaque mot ou saut de raisonnement non expliqué. Si c'est la notion qui est floue, corriger aussi la leçon.
-4. **Aération et formulation** : modèle La scène / Ce qui se passe / Lien avec la notion respecté, phrases courtes, aucun bloc de plus de 3 lignes, icône pertinente et unique.
+4. **Aération et formulation** : modèle La scène / Ce qui se passe / Lien avec la notion respecté, phrases courtes et complètes, ponctuation sobre (ni point-virgule, peu de virgules et de deux-points), aucun bloc de plus de 3 lignes, icône pertinente et unique.
 5. **Données nouvelles** : chaque question `cas` (et chaque question de l'examen) est du même type que l'exemple de sa notion, mais sans aucun nom, chiffre ni résultat repris de la leçon ou des supports ; la réponse ne peut pas être recopiée ; la difficulté monte doucement ; pas deux scènes identiques d'affilée.
 Il rend un rapport court : exemples réécrits, corrections faites dans les leçons. Si aucun outil de sous-agent n'est disponible, faire cette passe soi-même, séparée de la rédaction, avec la même liste.
 
 ## 5. Faire vérifier le contenu par un sous-agent
-Avant d'assembler, lancer un sous-agent relecteur (outil Agent) qui n'a pas vu la rédaction. Lui donner les supports d'origine, `inventaire.md`, `plan.md` et `course.js`, et lui demander un rapport court sur 7 points :
+Avant d'assembler, lancer un sous-agent relecteur (outil Agent) qui n'a pas vu la rédaction. Lui donner les supports d'origine, `inventaire.md`, `plan.md` et `course.js`, et lui demander un rapport court sur 8 points :
 1. **Fidélité** : chaque leçon synthétise correctement le cours, sans erreur ni ajout extérieur dans le texte principal (les blocs « Pour aller plus loin » sont exclus de ce point).
 2. **Couverture** : aucune notion utile du cours n'est absente des leçons ou des quiz.
 3. **Utilité** : les notions enseignées servent l'examen ; lister tout élément superflu (contenu, question, exemple).
@@ -179,7 +197,8 @@ Avant d'assembler, lancer un sous-agent relecteur (outil Agent) qui n'a pas vu l
 5. **Pédagogie** : un débutant comprend chaque leçon sans autre source ; lister les passages obscurs, trop courts ou sautés, les notions expliquées sans exemple, les exemples qui ne collent pas à leur notion, et les questions d'application dont les données sont reprises de la leçon ou des supports.
 6. **Compléments** : chaque notion complexe a sa flèche « Pour aller plus loin » ; le contenu est exact, sa source est citée pour tout fait vérifiable, l'étiquette « Hors cours » est présente quand il y a lieu, et aucun quiz n'en dépend.
 7. **Forme** : exemples en italique et structurés (La scène / Ce qui se passe / Lien avec la notion), notions en gras, au moins un élément visuel par leçon, encadrés « À retenir » et « Attention » présents, icônes et images conformes aux règles, classes du moteur utilisées, aucune couleur en dur.
-Corriger chaque écart signalé dans `course.js`, puis relancer la vérification si les corrections sont importantes. Si aucun outil de sous-agent n'est disponible, faire cette relecture soi-même en suivant les mêmes 7 points.
+8. **Style** : le texte se lit comme celui d'un professeur. Relever chaque point-virgule, chaque phrase à plus de deux virgules, chaque deux-points au milieu d'une phrase, chaque fragment sans verbe, chaque paragraphe de plus de trois phrases, chaque passage télégraphique ou sec, et proposer la réécriture.
+Corriger chaque écart signalé dans `course.js`, puis relancer la vérification si les corrections sont importantes. Si aucun outil de sous-agent n'est disponible, faire cette relecture soi-même en suivant les mêmes 8 points.
 
 ## 6. Assembler et tester
 ```bash

@@ -39,7 +39,7 @@ Dans une conversation avec Claude, joins tes supports de cours et écris par exe
 
 > Utilise le skill revisionEMLYON pour préparer mon examen à partir de ce cours.
 
-Claude lit tout le cours, l'organise en un plan, puis écrit le parcours en le suivant. Un premier sous-agent écrit et contrôle les exemples (cas fictifs immersifs, cohérence avec le cours, clarté pour un novice, données nouvelles dans les questions). Un second relit l'ensemble (fidélité, couverture, utilité, pédagogie). Puis Claude te livre la page.
+Claude lit tout le cours, l'organise en un plan, puis écrit le parcours en le suivant. Un premier sous-agent écrit et contrôle les exemples (cas fictifs immersifs, cohérence avec le cours, clarté pour un novice, données nouvelles dans les questions). Un second relit l'ensemble (fidélité, couverture, utilité, pédagogie). Le texte est écrit comme le ferait un professeur, avec de vraies phrases, peu de virgules, pas de point-virgule et des paragraphes aérés. Puis Claude te livre la page.
 
 ## Contenu du dépôt
 
