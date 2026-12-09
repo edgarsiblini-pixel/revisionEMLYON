@@ -7,6 +7,7 @@ Révise en détente les cours que tu n'as pas suivi à l'EM Lyon.
 ## Ce que tu obtiens
 
 - Des leçons détaillées : notions en **gras**, exemples en *italique*, tableaux, schémas et encadrés (« À retenir », « Exemple », « Attention »).
+- Des exemples tirés de vrais cas (ceux de ton cours ou des cas vérifiés avec leur source), sinon des situations réalistes annoncées comme telles, présentés en trois temps : situation, étapes, lien avec la notion.
 - Un quiz après chaque leçon : 2 bonnes réponses par notion, rappels des notions ratées, mini-cas d'application.
 - Une barre de progression sur le côté droit et de petites animations (désactivées si tu réduis les animations sur ton appareil).
 - Un examen blanc au format de ton vrai examen, avec chrono, corrigé et auto-notation.
@@ -36,7 +37,7 @@ Dans une conversation avec Claude, joins tes supports de cours et écris par exe
 
 > Utilise le skill revisionEMLYON pour préparer mon examen à partir de ce cours.
 
-Claude lit tout le cours, construit le parcours, le fait relire par un sous-agent (fidélité, couverture, utilité, pédagogie), puis te livre la page.
+Claude lit tout le cours et construit le parcours. Un premier sous-agent écrit et contrôle les exemples (vrais cas, cohérence avec le cours, clarté pour un novice). Un second relit l'ensemble (fidélité, couverture, utilité, pédagogie). Puis Claude te livre la page.
 
 ## Contenu du dépôt
 
