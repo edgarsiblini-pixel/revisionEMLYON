@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Parcours de révision interactif : des leçons suivies de quiz, puis un examen blanc et un bilan des points faibles.">
+<style>
+:root{--bg:#faf8f6;--card:#fff;--ink:#2b2b2b;--mute:#6b6560;--line:#d9d4cf;--acc:#b3202d;--accdk:#8e1b25;--soft:#fbedee;--story:#f4f1ee;--ok:#147a52;--okbg:#e0f4ea;--no:#9a4b12;--nobg:#fbebdc;--warn:#c98a2b;--warnbg:#fff4e2;--neutral:#7a6f66;--neutralbg:#f4f1ee;--zebra:#f2efec;--arrow:#8a8480}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1617;--card:#241e20;--ink:#f1ece9;--mute:#b3aaa6;--line:#3a3133;--acc:#e0626d;--accdk:#a8323d;--soft:#3a2328;--story:#2e2829;--ok:#6fd6a8;--okbg:#14342a;--no:#f0a76b;--nobg:#3d2a17;--warn:#e0b060;--warnbg:#3a3016;--neutral:#a89c93;--neutralbg:#2e2829;--zebra:#2b2527;--arrow:#9a9390}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1617;--card:#241e20;--ink:#f1ece9;--mute:#b3aaa6;--line:#3a3133;--acc:#e0626d;--accdk:#a8323d;--soft:#3a2328;--story:#2e2829;--ok:#6fd6a8;--okbg:#14342a;--no:#f0a76b;--nobg:#3d2a17;--warn:#e0b060;--warnbg:#3a3016;--neutral:#a89c93;--neutralbg:#2e2829;--zebra:#2b2527;--arrow:#9a9390}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+.bar{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;z-index:2}
+.bar div{max-width:760px;margin:auto;display:flex;gap:4px}
+.bar a{flex:1;border-radius:6px;background:var(--soft);color:var(--mute);text-align:center;text-decoration:none;font-weight:700;font-size:14px;line-height:26px}
+.bar a.done{background:var(--ok);color:var(--card)}.bar a.cur{background:var(--acc);color:var(--card)}
+main{max-width:760px;margin:auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+section h2{margin:0}.num{color:var(--acc);font-weight:700}
+.story{background:var(--story);border-radius:10px;padding:12px 16px;margin:14px 0}
+table{border-collapse:collapse;display:block;overflow-x:auto;font-size:15.5px}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.lock{display:none;color:var(--mute)}.locked{opacity:.65}.locked .body{display:none}.locked .lock{display:block}
+.quiz{border-top:3px solid var(--acc);margin-top:28px;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mute)}.chips span.full{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.q{font-weight:700}.tag{font-size:14px;color:var(--acc);font-weight:700}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt:enabled:hover{border-color:var(--acc)}.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}
+.btn{font:600 16px system-ui,sans-serif;background:var(--acc);color:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px 18px;cursor:pointer}.btn.ghost{background:none;color:var(--mute);border-color:var(--line)}
+.why{background:var(--soft);border-radius:8px;padding:10px 14px}
+label.crit{display:block;margin:4px 0}
+/* Contenu des leçons : titres, encadrés, schémas (couleurs emlyon, via les variables du thème) */
+section h3{color:var(--acc);margin:1.2em 0 .4em}
+strong{font-weight:700}em{font-style:italic}
+th{background:var(--accdk);color:#fff}tr:nth-child(even) td{background:var(--zebra)}
+.callout{border-left:4px solid var(--acc);background:var(--soft);border-radius:8px;padding:10px 14px;margin:14px 0}
+.callout>:first-child{margin-top:0}.callout>:last-child{margin-bottom:0}
+.callout .lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.callout.exemple{border-left-color:var(--neutral);background:var(--neutralbg)}.callout.exemple .lbl{color:var(--neutral)}
+.callout.attention{border-left-color:var(--warn);background:var(--warnbg)}.callout.attention .lbl{color:var(--no)}
+.schema{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:8px;margin:16px 0}
+.schema .box{background:var(--zebra);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:center;min-width:110px}
+.schema .box.cle{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.schema .arrow{align-self:center;color:var(--arrow);font-size:22px}
+.recap{margin-top:22px}
+/* Barre de progression de la leçon (côté droit) */
+.side{position:fixed;right:14px;top:50%;transform:translateY(-50%);height:42vh;max-height:340px;min-height:160px;width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;pointer-events:none}
+.side .pct{white-space:nowrap;font:700 14px system-ui,sans-serif;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.side .track{flex:1;width:8px;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+.side .fill{position:absolute;inset:0;background:var(--acc);border-radius:8px;transform-origin:50% 0;transform:scaleY(0)}
+.side .sl{white-space:nowrap;font-size:12px;font-weight:700;color:var(--mute);text-align:center;line-height:1.1}
+@media (max-width:900px){.side{right:6px;width:30px}.side .pct{font-size:11px;padding:0 4px}.side .track{width:6px}.side .sl{font-size:10px}main{padding-right:34px}}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Progression"><div id="nav"></div></nav>
+<main id="main"></main>
+<aside class="side" id="side" aria-label="Progression de la leçon"><div class="pct" id="pct">0 %</div><div class="track" id="track" role="progressbar" aria-label="Progression de la leçon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="sl" id="sidelbl">Intro</div></aside>
+<script>
+__GSAP__
+</script>
+<script>
+__COURSE__
+</script>
+<script>
+const C = window.COURSE, L = C.lessons, N = L.length;
+const KEY = "parcours-" + C.id;
+let S = {l:{}, err:{}, chk:{}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const html = (tag, cls, h) => { const e = el(tag, cls); e.innerHTML = h || ""; return e; };
+const button = (text, fn, cls) => { const b = el("button", cls || "btn", text); b.type = "button"; b.onclick = fn; return b; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Animations GSAP : discrètes, désactivées si GSAP manque ou si l'utilisateur réduit les animations.
+const G = window.gsap, fx = !!G && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+let ready = false;
+const fxIn = list => { if (fx && ready) G.from(list, {opacity: 0, y: 10, duration: .3, stagger: .05, ease: "power2.out", clearProps: "opacity,transform"}); };
+const fxPop = target => { if (fx && ready && target) G.fromTo(target, {scale: .85}, {scale: 1, duration: .5, ease: "back.out(3)", clearProps: "transform"}); };
+const fxAnswer = (btn, ok, goodBtn, msg) => {
+  if (!fx) return;
+  if (ok) G.fromTo(btn, {scale: 1}, {scale: 1.025, duration: .18, yoyo: true, repeat: 1, ease: "power1.inOut", clearProps: "transform"});
+  else { G.fromTo(btn, {x: 0}, {keyframes: {x: [-7, 7, -4, 4, 0]}, duration: .4, ease: "none", clearProps: "transform"}); G.fromTo(goodBtn, {scale: 1}, {scale: 1.02, duration: .2, delay: .25, yoyo: true, repeat: 1, clearProps: "transform"}); }
+  G.from(msg, {opacity: 0, y: 8, duration: .3, ease: "power2.out", clearProps: "opacity,transform"});
+};
+const notion = key => { const [i, k] = key.split(".").map(Number); return L[i].notions[k]; };
+
+// File du quiz : les clés "leçon.notion" ; r = true pour un rappel d'une leçon passée.
+function state(i) {
+  let st = S.l[i];
+  if (!st || st.n !== L[i].notions.length) {
+    const own = L[i].notions.map((_, k) => ({key: `${i}.${k}`}));
+    st = S.l[i] = {n: own.length, s: Array(own.length).fill(0), v: {}, queue: own.concat(own.map(x => ({...x}))), recalled: i === 0};
+  }
+  return st;
+}
+const done = i => { const st = state(i); return st.recalled && st.queue.length === 0; };
+const open = i => i === 0 || done(i - 1);
+
+function addRecalls(i) {
+  const st = state(i);
+  if (st.recalled || !open(i)) return;
+  const missed = Object.keys(S.err).filter(k => +k.split(".")[0] < i && !(S.seen || {})[k])
+    .sort((a, b) => S.err[b] - S.err[a]).slice(0, 3);
+  missed.forEach((key, n) => st.queue.splice(Math.min(2 + n * 3, st.queue.length), 0, {key, r: true}));
+  st.recalled = true; save();
+}
+
+function nextQuestion(i, item) {
+  const qs = notion(item.key).questions, st = state(i);
+  const seen = st.v[item.key] ?? (item.r ? 1 : 0);
+  return qs[seen % qs.length];
+}
+
+function answer(i, good) {
+  const st = state(i), item = st.queue.shift(), k = +item.key.split(".")[1];
+  st.v[item.key] = (st.v[item.key] ?? (item.r ? 1 : 0)) + 1;
+  if (good) {
+    if (item.r) (S.seen = S.seen || {})[item.key] = true;
+    else st.s[k]++;
+  } else {
+    S.err[item.key] = (S.err[item.key] || 0) + 1;
+    st.queue.splice(Math.min(2, st.queue.length), 0, item);
+  }
+  save();
+}
+
+function chips(i) {
+  const box = el("div", "chips");
+  state(i).s.forEach((v, k) => box.append(el("span", v >= 2 ? "full" : "", `${L[i].notions[k].name} ${Math.min(v, 2)}/2`)));
+  return box;
+}
+
+function ask(box, q, onAnswer) {
+  box.append(el("p", "q", q.q));
+  const opts = shuffle([q.good, ...q.bad]).map(text => button(text, function () {
+    const ok = text === q.good;
+    opts.forEach(o => { o.disabled = true; if (o.textContent === q.good) o.classList.add("ok"); });
+    if (!ok) this.classList.add("no");
+    const msg = el("p", "why", (ok ? "Bonne réponse. " : "Raté. ") + q.why);
+    msg.setAttribute("role", "status");
+    box.append(msg);
+    fxAnswer(this, ok, opts.find(o => o.textContent === q.good), msg);
+    onAnswer(ok);
+  }, "opt"));
+  box.append(...opts);
+}
+
+function render(i) {
+  const box = document.querySelector(`#l${i} .quiz`);
+  addRecalls(i);
+  box.replaceChildren(el("h3", "", `Quiz ${i + 1}`), chips(i));
+  if (done(i)) {
+    box.append(el("p", "q", "Quiz validé."), button("Continuer", () => $(i + 1 < N ? `l${i + 1}` : "exam").scrollIntoView()));
+    fxIn(box.querySelectorAll(".q"));
+    return;
+  }
+  const item = state(i).queue[0], q = nextQuestion(i, item);
+  box.append(el("p", "tag", (item.r ? `Rappel : ${notion(item.key).name}` : notion(item.key).name) + (q.type === "cas" ? " · mini-cas" : "")));
+  ask(box, q, ok => {
+    answer(i, ok);
+    box.querySelector(".chips").replaceWith(chips(i));
+    if (ok && !item.r) fxPop(box.querySelectorAll(".chips span")[+item.key.split(".")[1]]);
+    box.append(button(done(i) ? "Valider le quiz" : "Question suivante", () => { render(i); refresh(); }));
+    refresh();
+  });
+  fxIn(box.querySelectorAll(".tag,.q,.opt"));
+}
+
+function weak() {
+  const box = $("weak");
+  box.replaceChildren();
+  const list = Object.keys(S.err).sort((a, b) => S.err[b] - S.err[a]);
+  if (!list.length) { box.append(el("p", "", "Aucune erreur pour l'instant.")); return; }
+  const ul = el("ul");
+  list.forEach(key => {
+    const li = el("li"), a = el("a", "", notion(key).name);
+    a.href = `#l${key.split(".")[0]}`; a.style.color = "var(--acc)";
+    li.append(a, ` : ${S.err[key]} erreur(s)`); ul.append(li);
+  });
+  box.append(ul);
+}
+
+function refresh() {
+  let current = true;
+  const links = L.map((_, i) => {
+    $(`l${i}`).classList.toggle("locked", !open(i));
+    const a = el("a", done(i) ? "done" : (current ? "cur" : ""), String(i + 1));
+    a.href = `#l${i}`; if (!done(i)) current = false;
+    return a;
+  });
+  const a = el("a", current ? "cur" : "", "Examen"); a.href = "#exam";
+  $("exam").classList.toggle("locked", !done(N - 1));
+  $("nav").replaceChildren(...links, a);
+  weak();
+  const prev = refresh.p || {open: [], done: []};
+  if (ready) {
+    L.forEach((_, i) => {
+      if (open(i) && !prev.open[i]) fxPop($("nav").children[i]);
+      if (done(i) && !prev.done[i]) fxPop($("nav").children[i]);
+    });
+    if (!done(N - 1)) { /* examen toujours verrouillé */ } else if (!prev.done[N - 1]) fxPop($("nav").lastChild);
+  }
+  refresh.p = {open: L.map((_, i) => open(i)), done: L.map((_, i) => done(i))};
+}
+
+function section(id, label, title, lockText) {
+  const s = el("section"); s.id = id;
+  const body = el("div", "body");
+  s.append(el("div", "num", label), el("h2", "", title), el("p", "lock", lockText), body);
+  $("main").append(s);
+  return body;
+}
+
+function exam() {
+  const E = C.exam, body = section("exam", "Final", "Examen blanc", "Valide tous les quiz pour débloquer.");
+  body.append(el("p", "", E.format));
+  if (E.minutes) {
+    const clock = el("p", "q", `${E.minutes}:00`);
+    let timer;
+    const start = button("Lancer le chrono", () => {
+      clearInterval(timer);
+      const end = Date.now() + E.minutes * 60000;
+      timer = setInterval(() => {
+        const t = Math.max(0, Math.round((end - Date.now()) / 1000));
+        clock.textContent = t ? `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}` : "Temps écoulé";
+        if (!t) clearInterval(timer);
+      }, 500);
+    });
+    body.append(start, clock);
+  }
+  if (E.statement) body.append(html("div", "story", E.statement));
+  if (E.qcm) {
+    let score = 0, count = 0;
+    const total = el("p", "q");
+    E.qcm.forEach(q => { const box = el("div", "quiz"); ask(box, q, ok => { score += ok; count++; total.textContent = `Score : ${score}/${count}`; }); body.append(box); });
+    body.append(total);
+    return;
+  }
+  const total = el("p", "q");
+  const count = () => {
+    let sum = 0, max = 0;
+    E.questions.forEach((q, n) => { max += q.points; sum += q.points * q.grid.filter((_, g) => S.chk[`${n}.${g}`]).length / q.grid.length; });
+    total.textContent = `Auto-note : ${Math.round(sum * 2) / 2} / ${max}`;
+  };
+  E.questions.forEach((q, n) => {
+    body.append(el("h3", "", `Question ${n + 1} (${q.points} points)`), el("p", "", q.q));
+    const d = el("details");
+    d.append(el("summary", "", "Voir le corrigé et la grille (après avoir rédigé)"), html("div", "why", q.answer));
+    q.grid.forEach((crit, g) => {
+      const lab = el("label", "crit"), c = el("input");
+      c.type = "checkbox"; c.id = `c${n}-${g}`; c.checked = !!S.chk[`${n}.${g}`];
+      c.onchange = () => { S.chk[`${n}.${g}`] = c.checked; save(); count(); };
+      lab.append(c, " " + crit); d.append(lab);
+    });
+    body.append(d);
+  });
+  count(); body.append(total);
+}
+
+$("main").append(el("h1", "", C.title), html("div", "story", C.intro),
+  el("p", "", "Lis la leçon, réponds au quiz, la suivante se débloque. 2 bonnes réponses par notion."));
+L.forEach((l, i) => {
+  const body = section(`l${i}`, `Étape ${i + 1}`, l.title, "Valide le quiz précédent pour débloquer.");
+  body.append(html("div", "story", l.story), html("div", "", l.html), el("div", "quiz"));
+});
+exam();
+const wb = section("report", "Bilan", "Tes points faibles", ""); const w = el("div"); w.id = "weak"; wb.append(w);
+let armed = false;
+$("main").append(button("Recommencer à zéro", function () {
+  if (!armed) { armed = true; this.textContent = "Cliquer encore pour tout effacer"; return; }
+  S = {l:{}, err:{}, chk:{}}; save(); location.reload();
+}, "btn ghost"));
+L.forEach((_, i) => render(i));
+refresh();
+
+// Barre latérale : progression de lecture de la leçon affichée.
+const side = {pct: $("pct"), fill: $("fill"), lbl: $("sidelbl"), track: $("track")};
+const sideIds = [...L.map((_, i) => `l${i}`), "exam", "report"];
+const setFill = fx ? G.quickTo(side.fill, "scaleY", {duration: .35, ease: "power2.out"}) : v => { side.fill.style.transform = `scaleY(${v})`; };
+function updateSide() {
+  const mid = innerHeight / 2;
+  let p = null, label = "Intro";
+  for (const id of sideIds) {
+    const r = $(id).getBoundingClientRect();
+    if (r.top <= mid && r.bottom > mid) {
+      p = r.height > innerHeight ? -r.top / (r.height - innerHeight) : (mid - r.top) / r.height;
+      label = id[0] === "l" ? `Leçon ${+id.slice(1) + 1}` : id === "exam" ? "Examen" : "Bilan";
+      break;
+    }
+  }
+  if (p === null) {
+    if ($(sideIds[0]).getBoundingClientRect().top > mid) p = 0;
+    else if ($("report").getBoundingClientRect().bottom <= mid) { p = 1; label = "Bilan"; }
+    else return;
+  }
+  p = Math.min(1, Math.max(0, p));
+  setFill(p);
+  side.pct.textContent = Math.round(p * 100) + " %";
+  side.lbl.textContent = label;
+  side.track.setAttribute("aria-valuenow", Math.round(p * 100));
+}
+let tick = false;
+addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; updateSide(); }); } }, {passive: true});
+addEventListener("resize", updateSide);
+updateSide();
+
+// Apparition douce des sections quand elles entrent à l'écran (une seule fois).
+if (fx && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); G.from(e.target, {opacity: 0, y: 24, duration: .55, ease: "power2.out", clearProps: "opacity,transform"}); }
+  }), {threshold: .05});
+  document.querySelectorAll("main section").forEach(sec => io.observe(sec));
+}
+ready = true;
+</script>
+</body>
+</html>
